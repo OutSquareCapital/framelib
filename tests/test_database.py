@@ -284,7 +284,7 @@ def test_db_sql_execution_within_context(tmp_path: Path) -> None:
         qry = "SELECT SUM(x) as total_x, AVG(y) as avg_y FROM data"
         result = Project.db.sql(qry).collect()
         assert result.get_column("total_x").to_list()[0] == 6
-        assert result.get_column("avg_y").to_list()[0] == pytest.approx(2.5)  # pyright: ignore[reportUnknownMemberType]
+        assert result.get_column("avg_y").to_list()[0] == pytest.approx(2.5)
 
 
 def test_db_show_tables_reflects_schema(tmp_path: Path) -> None:

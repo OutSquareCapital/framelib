@@ -51,7 +51,7 @@ class TreeBuilder:
             Iter(mro)
             .filter(lambda cls: _is_subclass(cls, Folder))
             .collect(Seq)
-            .into(lambda folders: cls(folders, folders.last().source()))
+            .pipe(lambda folders: cls(folders, folders.last().source()))
         )
 
     def build(self) -> str:
@@ -64,7 +64,7 @@ class TreeBuilder:
             try:
                 return (
                     Some(folder.source.relative_to(self.root).parent)
-                    .into(Iter.successors, succ=_is_addable)
+                    .pipe(Iter.successors, succ=_is_addable)
                     .map(self.root.joinpath)
                 )
             except ValueError:
@@ -77,7 +77,7 @@ class TreeBuilder:
             .flat_map(_add_to_tree)
             .insert(self.root)
             .collect(Set)
-            .into(Structure.from_folders, self.folders)
+            .pipe(Structure.from_folders, self.folders)
             .recurse(self.root)
             .collect(Seq)
             .then(lambda lines: f"{self.root}\n{lines.iter().join('\n')}")
@@ -100,7 +100,7 @@ class Structure:
             )
             .collect(Set)
             .union(dir_paths)
-            .into(cls, dir_paths)
+            .pipe(cls, dir_paths)
         )
 
     def _childrens(self, current: Path) -> Vec[Path]:

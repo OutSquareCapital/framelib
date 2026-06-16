@@ -108,7 +108,7 @@ def test_list_of_struct_sql() -> None:
 def test_enum_pl_dtype_categories() -> None:
     """Enum from list creates valid polars enum dtype."""
     categories = ["red", "green", "blue"]
-    enum_dtype = fl.Enum(categories).categories.iter().into(pl.Enum)
+    enum_dtype = fl.Enum(categories).categories.iter().pipe(pl.Enum)
 
     assert str(enum_dtype).startswith("Enum")
 
@@ -150,7 +150,7 @@ def test_datetime_pl_dtype_preserves_timezone() -> None:
 def test_struct_with_enum_sql() -> None:
     """Struct with enum generates correct SQL."""
     cats = fl.Enum(["active", "inactive"])
-    sql = Dict.from_kwargs(status=cats, id=fl.Int64()).into(fl.Struct).sql_type
+    sql = Dict.from_kwargs(status=cats, id=fl.Int64()).pipe(fl.Struct).sql_type
     assert "STRUCT" in sql
     assert "status" in sql
 
@@ -160,7 +160,7 @@ def test_struct_with_datetime_sql() -> None:
     sql = (
         Dict
         .from_kwargs(created=fl.Datetime(time_zone="UTC"), name=fl.String())
-        .into(fl.Struct)
+        .pipe(fl.Struct)
         .sql_type
     )
     assert "STRUCT" in sql

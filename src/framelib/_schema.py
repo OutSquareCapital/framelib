@@ -30,7 +30,7 @@ class Schema(Layout[Column]):
         super().__init_subclass__()
         cls._entries: Dict[str, Column] = _entries_from_mro(cls)
         cls._constraints = (
-            cls.entries().values().iter().collect(Set).into(KeysConstraints.from_cols)
+            cls.entries().values().iter().collect(Set).pipe(KeysConstraints.from_cols)
         )
 
     @classmethod

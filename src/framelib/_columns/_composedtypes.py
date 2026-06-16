@@ -116,7 +116,7 @@ class Struct(Column):
             .iter()
             .map_star(lambda name, col: pl.Field(name, col.pl_dtype))
             .collect(Seq)
-            .into(pl.Struct)
+            .pipe(pl.Struct)
         )
 
     @property
@@ -128,7 +128,7 @@ class Struct(Column):
             .iter()
             .map_star(lambda name, col: nw.Field(name, col.nw_dtype))
             .collect(Seq)
-            .into(nw.Struct)
+            .pipe(nw.Struct)
         )
 
     @property
@@ -139,7 +139,7 @@ class Struct(Column):
             .items()
             .iter()
             .map_star(lambda name, col: f"{name} {col.sql_type}")
-            .into(lambda inner: f"STRUCT({inner.join(', ')})")
+            .pipe(lambda inner: f"STRUCT({inner.join(', ')})")
         )
 
 
