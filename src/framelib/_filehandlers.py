@@ -69,17 +69,17 @@ class Parquet(File):
 
     @property
     @override
-    def scan(self):  # noqa: ANN202
+    def scan(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.scan_parquet, self.source, schema=self.schema.to_pl())
 
     @property
     @override
-    def read(self):  # noqa: ANN202
+    def read(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.read_parquet, self.source, schema=self.schema.to_pl())
 
     @property
     @override
-    def write(self):  # noqa: ANN202
+    def write(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.DataFrame.write_parquet, file=self.source)
 
 
@@ -110,7 +110,7 @@ class ParquetPartitioned(Parquet):
 
     @property
     @override
-    def write(self):  # noqa: ANN202
+    def write(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(
             pl.DataFrame.write_parquet,
             file=self.source,
@@ -128,17 +128,17 @@ class CSV(File):
 
     @property
     @override
-    def scan(self):  # noqa: ANN202
+    def scan(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.scan_csv, self.source, schema=self.schema.to_pl())
 
     @property
     @override
-    def read(self):  # noqa: ANN202
+    def read(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.read_csv, self.source, schema=self.schema.to_pl())
 
     @property
     @override
-    def write(self):  # noqa: ANN202
+    def write(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.DataFrame.write_csv, file=self.source)
 
 
@@ -152,17 +152,17 @@ class NDJson(File):
 
     @property
     @override
-    def scan(self):  # noqa: ANN202
+    def scan(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.scan_ndjson, self.source, schema=self.schema.to_pl())
 
     @property
     @override
-    def read(self):  # noqa: ANN202
+    def read(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.read_ndjson, self.source, schema=self.schema.to_pl())
 
     @property
     @override
-    def write(self):  # noqa: ANN202
+    def write(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.DataFrame.write_ndjson, file=self.source)
 
 
@@ -187,10 +187,10 @@ class Json(File):
 
     @property
     @override
-    def read(self):  # noqa: ANN202
+    def read(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.read_json, self.source, schema=self.schema.to_pl())
 
     @property
     @override
-    def write(self):  # noqa: ANN202
+    def write(self):  # ruff: ignore[missing-return-type-private-function]
         return partial(pl.DataFrame.write_json, file=self.source)

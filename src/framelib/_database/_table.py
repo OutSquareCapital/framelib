@@ -49,7 +49,7 @@ class Table(Entry):
     __slots__ = ("_con",)  # pyright: ignore[reportUnannotatedClassAttribute, reportIncompatibleUnannotatedOverride]
     _con: DuckDBPyConnection
 
-    def __set_connexion__(self, con: DuckDBPyConnection) -> None:  # noqa: PLW3201
+    def __set_connexion__(self, con: DuckDBPyConnection) -> None:  # ruff: ignore[bad-dunder-method-name]
         self._con = con
 
     def _execute(self, q: str) -> Self:

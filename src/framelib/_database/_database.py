@@ -75,7 +75,7 @@ class DataBase(Layout[Table], BaseEntry, ABC, contextlib.ContextDecorator, Fluen
 
         return wrapper
 
-    def __set_source__(self, source: Path) -> None:  # noqa: PLW3201
+    def __set_source__(self, source: Path) -> None:  # ruff: ignore[bad-dunder-method-name]
         self.__source__: Path = Path(source, self._name).with_suffix(_DDB)
         return (
             self

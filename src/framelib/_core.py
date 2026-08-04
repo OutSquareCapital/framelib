@@ -79,7 +79,7 @@ class Entry(BaseEntry):
     def __init__(self, schema: type[Schema]) -> None:
         self._schema = schema
 
-    def __set_source__(self, source: Path) -> None:  # noqa: PLW3201
+    def __set_source__(self, source: Path) -> None:  # ruff: ignore[bad-dunder-method-name]
         self.__source__ = source
 
     @override

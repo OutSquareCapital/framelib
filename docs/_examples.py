@@ -1,4 +1,4 @@
-# noqa: INP001
+# ruff: ignore[implicit-namespace-package]
 # pyright: reportUnusedCallResult=false
 # noqa: ALL
 
@@ -141,7 +141,7 @@ def _() -> None:
 
 @app.cell
 def _() -> None:
-    MyProject.raw_sales.read().schema  # noqa: B018
+    MyProject.raw_sales.read().schema  # ruff: ignore[useless-expression]
 
 
 @app.cell(hide_code=True)
