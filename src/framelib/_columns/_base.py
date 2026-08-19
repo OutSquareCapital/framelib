@@ -46,7 +46,7 @@ class Column(BaseEntry, ABC):
 
     @property
     def sql_col(self) -> str:
-        """Get the SQL column with name and type.
+        """The SQL column with name and type.
 
         Returns:
             str: The SQL column definition.
@@ -56,17 +56,17 @@ class Column(BaseEntry, ABC):
     @property
     @abstractmethod
     def nw_dtype(self) -> nw.dtypes.DType:
-        """Get the Narwhals dtype corresponding to this column."""
+        """The Narwhals dtype corresponding to this column."""
         raise NotImplementedError
 
     @property
     @abstractmethod
     def pl_dtype(self) -> pl.DataType:
-        """Get the Polars dtype corresponding to this column."""
+        """The Polars dtype corresponding to this column."""
         raise NotImplementedError
 
     @property
     @abstractmethod
     def sql_type(self) -> str:
-        """Get the SQL type corresponding to this column."""
+        """The SQL type corresponding to this column."""
         raise NotImplementedError

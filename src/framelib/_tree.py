@@ -71,11 +71,14 @@ class TreeBuilder:
                 return Iter(())
 
         return (
-            self.folders
-            .iter()
-            .flat_map(lambda f: f.entries().values())
-            .flat_map(_add_to_tree)
-            .insert(self.root)
+            Iter
+            .once(self.root)
+            .chain(
+                self.folders
+                .iter()
+                .flat_map(lambda f: f.entries().values())
+                .flat_map(_add_to_tree)
+            )
             .collect(Set)
             .pipe(Structure.from_folders, self.folders)
             .recurse(self.root)

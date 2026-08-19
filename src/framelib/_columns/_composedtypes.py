@@ -178,7 +178,7 @@ class Categorical(Column):
     @property
     @override
     def sql_type(self) -> str:
-        """Return the enum type as `VARCHAR`.
+        """The enum type as `VARCHAR`.
 
         Duckdb does not have a native categorical type, it would be more similar to an ENUM.
 
@@ -219,7 +219,7 @@ class Enum(Column):
     @property
     @override
     def sql_type(self) -> str:
-        """Return the enum type as `VARCHAR`.
+        """The enum type as `VARCHAR`.
 
         DuckDB requires a separate `CREATE TYPE ... AS ENUM (...)` statement to define true ENUM types.
 

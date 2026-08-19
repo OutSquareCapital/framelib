@@ -58,7 +58,7 @@ class Table(Entry):
 
     @property
     def connexion(self) -> Result[DuckDBPyConnection, RuntimeError]:
-        """Get the `DuckDBPyConnection` of the table.
+        """The `DuckDBPyConnection` of the table.
 
         `Ok(connection)` if the table is connected to a database, `Err(RuntimeError)` otherwise.
 
@@ -73,7 +73,7 @@ class Table(Entry):
 
     @property
     def relation(self) -> Result[DuckDBPyRelation, RuntimeError]:
-        """Get the `DuckDBPyRelation` of the table.
+        """The `DuckDBPyRelation` of the table.
 
         Returns:
             Result[DuckDBPyRelation, RuntimeError]: `Ok(relation)` if the table is connected to a database, `Err(RuntimeError)` otherwise.

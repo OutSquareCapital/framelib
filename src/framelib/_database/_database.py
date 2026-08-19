@@ -161,7 +161,7 @@ class DataBase(Layout[Table], BaseEntry, ABC, contextlib.ContextDecorator, Fluen
 
     @property
     def connexion(self) -> duckdb.DuckDBPyConnection:
-        """Returns the DuckDB connexion."""
+        """The DuckDB connexion."""
         return self._connexion
 
     def sql(self, sql_query: str) -> DuckFrame:
@@ -219,5 +219,5 @@ class DataBase(Layout[Table], BaseEntry, ABC, contextlib.ContextDecorator, Fluen
 
     @property
     def source(self) -> Path:
-        """Gets the source `Path` of the database."""
+        """The source `Path` of the database."""
         return self.__source__

@@ -22,7 +22,7 @@ class BaseEntry(ABC):
 
     @property
     def name(self) -> str:
-        """Get the name of the entry."""
+        """The name of the entry."""
         return self._name
 
     def __set_name__(self, owner: type, name: str) -> None:
@@ -88,10 +88,10 @@ class Entry(BaseEntry):
 
     @property
     def schema(self) -> type[Schema]:
-        """Get the schema associated with the entry."""
+        """The schema associated with the entry."""
         return self._schema
 
     @property
     def source(self) -> Path:
-        """Get the source location of the entry."""
+        """The source location of the entry."""
         return self.__source__
