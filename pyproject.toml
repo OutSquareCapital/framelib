@@ -1,100 +1,105 @@
 [project]
-    authors = [
-        { name = "OutSquareCapital", email = "166045166+OutSquareCapital@users.noreply.github.com" },
-    ]
-    dependencies = [
-        "duckdb>=1.5.2",
-        "narwhals>=2.5.0",
-        "polars>=1.34.0",
-        "pyarrow>=14.0.0",
-        "pyochain>=0.22.0",
-    ]
-    description = "declarative schema for files, dataframes and duckdb databases"
-    name = "framelib"
-    readme = "README.md"
-    requires-python = ">=3.13"
-    version = "0.1.45"
-
-[tool.ruff]
-    lint.ignore = [
-        "builtin-variable-shadowing",
-        "builtin-import-shadowing",
-        "unnecessary-map",
-        "missing-trailing-comma",
-        "missing-trailing-comma",
-        "missing-copyright-notice",
-        "non-imperative-mood",
-        "line-too-long",
-        "line-contains-todo",
-        "pandas-use-of-dot-is-null",
-        "import-outside-top-level",
-        "compare-to-empty-string",
-        "unnecessary-dunder-call",
-        "too-many-public-methods",
-        "magic-value-comparison",
-        "assert",
-        "exec-builtin",
-        "suspicious-subprocess-import",
-        "hardcoded-sql-expression",
-        "private-member-access",
-        "print",
-        "p-print",
-        "typing-only-standard-library-import",
-        "runtime-cast-value",
-        "missing-todo-author",
-        "missing-todo-link",
-        "relative-imports",
-    ]
-    lint.select = ["ALL"]
-    preview = true
-    [tool.ruff.format]
-        docstring-code-format = true
-    [tool.ruff.lint.pydocstyle]
-        convention = "google"
-    [tool.ruff.lint.isort]
-        combine-as-imports = true
-    [tool.ruff.lint.per-file-ignores]
-        "tests/*" = [
-            "undocumented-public-module",
-            "undocumented-public-class",
-            "undocumented-public-method",
-            "undocumented-public-function",
-            "undocumented-public-package",
-            "docstring-missing-returns",
-            "call-datetime-without-tzinfo",
-            "boolean-type-hint-positional-argument",
-        ]
-[tool.pydoclint]
-    arg-type-hints-in-docstring                   = true
-    arg-type-hints-in-signature                   = true
-    check-class-attributes                        = true
-    check-raises                                  = true
-    check-return-types                            = true
-    check-yield                                   = true
-    require-arg-section                           = true
-    require-return-section                        = true
-    require-return-section-when-returning-nothing = false
-    skip-checking-short-docstrings                = true
-    style                                         = "google"
-
-[build-system]
-    build-backend = "uv_build"
-    requires      = ["uv_build>=0.8.15,<0.9.0"]
-
+name = "framelib"
+version = "0.1.45"
+description = "declarative schema for files, dataframes and duckdb databases"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+  { name = "OutSquareCapital", email = "166045166+OutSquareCapital@users.noreply.github.com" },
+]
+dependencies = [
+  "duckdb>=2.0.0",
+  "narwhals>=2.5.0",
+  "polars>=2.0.0",
+  "pyarrow>=14.0.0",
+  "pyochain>=0.28.0",
+]
 
 [dependency-groups]
-    dev = [
-        "basedpyright>=1.39.0",
-        "marimo>=0.16.5",
-        "pydoclint>=0.8.1",
-        "pytest>=9.0.2",
-        "ruff>=0.14.5",
-    ]
+dev = [
+  "basedpyright>=1.39.0",
+  "marimo>=0.16.5",
+  "pydoclint>=0.8.1",
+  "pytest>=9.0.2",
+  "ruff>=0.14.5",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.15,<0.9.0"]
+build-backend = "uv_build"
+
 [tool.basedpyright]
-    reportImportCycles     = false
-    reportMissingSuperCall = false
-    typeCheckingMode       = "all"
+reportImportCycles = false
+reportMissingSuperCall = false
+typeCheckingMode = "all"
+
+[tool.pydoclint]
+arg-type-hints-in-docstring = true
+arg-type-hints-in-signature = true
+check-class-attributes = true
+check-raises = true
+check-return-types = true
+check-yield = true
+require-arg-section = true
+require-return-section = true
+require-return-section-when-returning-nothing = false
+skip-checking-short-docstrings = true
+style = "google"
 
 [tool.pyrefly]
-    preset           = "strict"
-    project-includes = ["**/*.py*"]
+preset = "strict"
+project-includes = ["**/*.py*"]
+
+[tool.ruff]
+lint.ignore = [
+  "builtin-variable-shadowing",
+  "builtin-import-shadowing",
+  "unnecessary-map",
+  "missing-trailing-comma",
+  "missing-trailing-comma",
+  "missing-copyright-notice",
+  "non-imperative-mood",
+  "line-too-long",
+  "line-contains-todo",
+  "pandas-use-of-dot-is-null",
+  "import-outside-top-level",
+  "compare-to-empty-string",
+  "unnecessary-dunder-call",
+  "too-many-public-methods",
+  "magic-value-comparison",
+  "assert",
+  "exec-builtin",
+  "suspicious-subprocess-import",
+  "hardcoded-sql-expression",
+  "private-member-access",
+  "print",
+  "p-print",
+  "typing-only-standard-library-import",
+  "runtime-cast-value",
+  "missing-todo-author",
+  "missing-todo-link",
+  "relative-imports",
+]
+lint.select = ["ALL"]
+preview = true
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+  "undocumented-public-module",
+  "undocumented-public-class",
+  "undocumented-public-method",
+  "undocumented-public-function",
+  "undocumented-public-package",
+  "docstring-missing-returns",
+  "call-datetime-without-tzinfo",
+  "boolean-type-hint-positional-argument",
+]
