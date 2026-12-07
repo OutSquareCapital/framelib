@@ -88,7 +88,7 @@ class Table(Entry):
         Returns:
             pl.DataFrame: The table as a Polars DataFrame.
         """
-        return self.relation.unwrap().pl()
+        return self.relation.unwrap().pl()  # pyright: ignore[reportAny]
 
     def scan(self) -> DuckFrame:
         """Scan the table from the database.

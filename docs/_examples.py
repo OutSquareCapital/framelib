@@ -95,7 +95,7 @@ def _() -> None:
             "amount": [120.50, 75.00, 50.25],
         },
     )
-    MyProject.raw_sales.write(mock_sales_data, retries=2)
+    MyProject.raw_sales.write(mock_sales_data, retries=2)  # pyright: ignore[reportCallIssue]
     MyProject.raw_sales.read()
 
 

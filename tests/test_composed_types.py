@@ -150,7 +150,7 @@ def test_datetime_pl_dtype_preserves_timezone() -> None:
 def test_struct_with_enum_sql() -> None:
     """Struct with enum generates correct SQL."""
     cats = fl.Enum(["active", "inactive"])
-    sql = Dict.from_kwargs(status=cats, id=fl.Int64()).pipe(fl.Struct).sql_type
+    sql = Dict(status=cats, id=fl.Int64()).pipe(fl.Struct).sql_type
     assert "STRUCT" in sql
     assert "status" in sql
 
@@ -158,8 +158,7 @@ def test_struct_with_enum_sql() -> None:
 def test_struct_with_datetime_sql() -> None:
     """Struct with datetime generates correct SQL."""
     sql = (
-        Dict
-        .from_kwargs(created=fl.Datetime(time_zone="UTC"), name=fl.String())
+        Dict(created=fl.Datetime(time_zone="UTC"), name=fl.String())
         .pipe(fl.Struct)
         .sql_type
     )

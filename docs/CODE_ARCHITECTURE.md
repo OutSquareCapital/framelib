@@ -1,6 +1,6 @@
 # Framelib: Code Architecture
 
-This document provides a comprehensive guide to the internal architecture of `framelib`. It is intended for developers who want to contribute to the library or understand its design principles. This document explains *how* the code is structured and *why* design decisions were made, not *what* it does from a user's perspective.
+This document provides a comprehensive guide to the internal architecture of `framelib`. It is intended for developers who want to contribute to the library or understand its design principles. This document explains _how_ the code is structured and _why_ design decisions were made, not _what_ it does from a user's perspective.
 
 ## Core Design Philosophy
 
@@ -28,10 +28,10 @@ Here is the step-by-step process:
 
 1. **A user defines a class** inheriting from `Folder`, `DataBase`, or `Schema`.
 
-    ```python
-    class MyData(fl.Folder):
-        raw_data = fl.Parquet()
-    ```
+   ```python
+   class MyData(fl.Folder):
+       raw_data = fl.Parquet()
+   ```
 
 2. **`__init_subclass__` is triggered.** When the `MyData` class object is created by the Python interpreter (basically when you launch your program), the `__init_subclass__` method on its parent class (`Folder`, which inherits it from `Layout`) is called.
 
@@ -65,44 +65,44 @@ def __init_subclass__(cls) -> None:
 
 1. **MRO-based entries inheritance (for `Schema` only)**. For `Schema` classes, an additional introspection step processes the Method Resolution Order (MRO) to collect columns from all parent schema classes. This allows entries inheritance:
 
-    ```python
-    class BaseSchema(fl.Schema):
-        created_at = fl.Timestamp()
+   ```python
+   class BaseSchema(fl.Schema):
+       created_at = fl.Timestamp()
 
 
-    class UserSchema(BaseSchema):
-        id = fl.Int64(primary_key=True)
-        name = fl.String()
+   class UserSchema(BaseSchema):
+       id = fl.Int64(primary_key=True)
+       name = fl.String()
 
 
-    # UserSchema now contains both 'created_at' and its own columns
-    ```
+   # UserSchema now contains both 'created_at' and its own columns
+   ```
 
 2. **Path Injection (for `Folder` only)**. For `Folder` classes, an additional step computes and injects source paths into each `File` child:
 
-    ```python
-    # framelib/_folder.py
-    class Folder(Layout[File]):
-        def __init_subclass__(cls) -> None:
-            super().__init_subclass__()
-            cls._set_files_source()
+   ```python
+   # framelib/_folder.py
+   class Folder(Layout[File]):
+       def __init_subclass__(cls) -> None:
+           super().__init_subclass__()
+           cls._set_files_source()
 
-        @classmethod
-        def _set_files_source(cls) -> None:
-            if not hasattr(cls, "__source__"):
-                cls.__source__ = Path()
+       @classmethod
+       def _set_files_source(cls) -> None:
+           if not hasattr(cls, "__source__"):
+               cls.__source__ = Path()
 
-            cls.__source__ = cls.__source__.joinpath(cls.__name__.lower())
-            return (
-                cls
-                .entries()
-                .values()
-                .iter()
-                .for_each(lambda file: file.__set_source__(cls.source()))
-            )
-    ```
+           cls.__source__ = cls.__source__.joinpath(cls.__name__.lower())
+           return (
+               cls
+               .entries()
+               .values()
+               .iter()
+               .for_each(lambda file: file.__set_source__(cls.source()))
+           )
+   ```
 
-    The `MyData.raw_data` object now automatically knows its full path is `.../mydata/raw_data.parquet` without any explicit path manipulation from the user.
+   The `MyData.raw_data` object now automatically knows its full path is `.../mydata/raw_data.parquet` without any explicit path manipulation from the user.
 
 3. **Connection Injection (for `DataBase` only)**. When a `DataBase` instance is used within a context manager or as a decorator, it:
 
@@ -118,7 +118,7 @@ This "on-definition" configuration makes the API clean and declarative, turning 
 
 #### 1. Core Abstract Hierarchy
 
-This diagram shows the fundamental abstract classes that form the building blocks of the library. `Layout` is the foundation for any class that acts as a container, while `BaseEntry` is the base for any component that can be placed *inside* a layout.
+This diagram shows the fundamental abstract classes that form the building blocks of the library. `Layout` is the foundation for any class that acts as a container, while `BaseEntry` is the base for any component that can be placed _inside_ a layout.
 
 ```mermaid
 graph TD
@@ -141,11 +141,11 @@ graph TD
     Layout["Layout[T]"]
     BaseEntry["BaseEntry"]
     Entry["Entry"]
-    
+
     Layout -->|implements| Folder["Folder<br/>(Layout[File])"]
     Layout -->|implements| DataBase["DataBase<br/>(Layout[Table])"]
     Layout -->|implements| Schema["Schema<br/>(Layout[Column])"]
-    
+
     BaseEntry -->|implements| Column["Column"]
     Entry -->|implements| File["File"]
     Entry -->|implements| Table["Table"]
@@ -160,14 +160,14 @@ This diagram illustrates how instances of these classes are composed at runtime.
 graph TD
     Folder -->|contains| File
     Folder -->|contains| DataBase
-    
+
     DataBase -->|contains| Table
-    
+
     Table -->|uses| Schema
     File -->|uses| Schema
-    
+
     Schema -->|contains| Column
-    
+
     DataBase -->|manages| Connection["duckdb<br/>Connection"]
     Connection -->|injected into| Table
 ```
@@ -387,8 +387,7 @@ In the context of `Layout.__init_subclass__`, `pyochain` is used to perform **MR
 
 ```python
 cls._entries = (
-    Vec
-    .from_ref(cls.mro())  # Convert MRO list to a pyochain Vec for zero-copy conversion
+    Vec(cls.mro())  # Convert MRO list to a pyochain Vec for zero-copy conversion
     .rev()  # Get a reversed Iterator to process from base to derived
     .filter(
         lambda c: c is not object and hasattr(c, "__dict__")
@@ -562,11 +561,11 @@ Example:
 class CustomFile(Entry):
     def __set_source__(self, source: Path) -> None:
         self.__source__ = source.with_suffix(".custom")
-    
+
     def read(self):
         # Implement reading from source
         pass
-    
+
     def write(self, data):
         # Implement writing to source
         pass

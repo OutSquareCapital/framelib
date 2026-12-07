@@ -44,8 +44,7 @@ class Layout[T: BaseEntry](ABC):
             return isinstance(obj, BaseEntry)
 
         cls._entries = (
-            Vec
-            .from_ref(cls.mro())
+            Vec(cls.mro())
             .rev()
             .filter(lambda c: c is not object and hasattr(c, "__dict__"))
             .flat_map(lambda c: c.__dict__.items())

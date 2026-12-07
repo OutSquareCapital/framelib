@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Self, override
 import duckdb
 import narwhals as nw
 from pyochain import Set
-from pyochain.abc import Fluent
+from pyochain.mixins import Fluent
 
 from .._core import BaseEntry, Layout
 from . import qry

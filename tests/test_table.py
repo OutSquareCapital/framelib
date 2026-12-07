@@ -214,18 +214,18 @@ def test_table_scan_narwhals_operations(tmp_path: Path) -> None:
         assert isinstance(lf, nw.LazyFrame)
 
         # Aggregate using narwhals
-        totals = (
+        totals = (  # pyright: ignore[reportUnknownVariableType]
             lf  # pyright: ignore[reportUnknownMemberType]
             .group_by("category")
             .agg(fl.col("amount").sum().alias("total"))
             .sort("category")
             .collect()
             .pipe(lambda df: Iter(df.iter_rows()))
-            .map_star(lambda cat, total: (cat, total))  # pyright: ignore[reportAny]
+            .map_star(lambda cat, total: (cat, total))  # pyright: ignore[reportUnknownArgumentType, reportUnknownLambdaType]
             .collect(Dict)
         )
-        assert totals.get_item("A").map(int).unwrap() == 425
-        assert totals.get_item("B").map(int).unwrap() == 450
+        assert totals.get_item("A").map(int).unwrap() == 425  # pyright: ignore[reportUnknownMemberType]
+        assert totals.get_item("B").map(int).unwrap() == 450  # pyright: ignore[reportUnknownMemberType]
 
 
 def test_table_summarize(tmp_path: Path) -> None:
@@ -245,7 +245,7 @@ def test_table_summarize(tmp_path: Path) -> None:
 
     with Project.db:
         assert (
-            Project.db.t
+            Project.db.t  # pyright: ignore[reportAny]
             .create_or_replace()
             .insert_into(pl.DataFrame({"value": [1.0, 2.0, 3.0, 4.0, 5.0]}))
             .summarize()
@@ -316,7 +316,7 @@ def test_table_multiple_primary_key_conflict_handling(tmp_path: Path) -> None:
         )
 
         data_dict = Dict[int, str](
-            Iter(result).map_star(lambda pk, data: (pk, data)).collect(Seq)  # pyright: ignore[reportAny]
+            Iter(result).map_star(lambda pk, data: (pk, data)).collect(Seq)  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType, reportUnknownMemberType]
         )
         assert data_dict.get_item(1).unwrap() == "A"  # replaced
         assert data_dict.get_item(2).unwrap() == "b"  # ignored (kept original)
@@ -413,7 +413,7 @@ def test_table_large_dataset_operations(tmp_path: Path) -> None:
         assert Project.db.t.create_or_replace().insert_into(df).read().height == n_rows
 
         assert (
-            Project.db.t  # pyright: ignore[reportUnknownMemberType]
+            Project.db.t  # pyright: ignore[reportUnknownMemberType, reportAny]
             .scan()
             .group_by("category")
             .agg(fl.col("value").sum().alias("total"))
