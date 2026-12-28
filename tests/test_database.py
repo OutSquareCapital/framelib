@@ -7,7 +7,7 @@ from pathlib import Path
 import duckdb
 import polars as pl
 import pytest
-from pyochain import Dict, Set
+from pyochain.prelude import Dict, Set  # pyright: ignore[reportMissingModuleSource]
 
 import framelib as fl
 

@@ -8,7 +8,7 @@ import duckdb
 import narwhals as nw
 import polars as pl
 import pytest
-from pyochain import Dict, Iter, Range, ResultUnwrapError, Seq, Set
+from pyochain.prelude import Dict, Range, ResultUnwrapError, Seq, Set, iterator  # pyright: ignore[reportMissingModuleSource]
 
 import framelib as fl
 
@@ -220,7 +220,7 @@ def test_table_scan_narwhals_operations(tmp_path: Path) -> None:
             .agg(fl.col("amount").sum().alias("total"))
             .sort("category")
             .collect()
-            .pipe(lambda df: Iter(df.iter_rows()))
+            .pipe(lambda df: iterator.from_iter(df.iter_rows()))
             .map_star(lambda cat, total: (cat, total))  # pyright: ignore[reportUnknownArgumentType, reportUnknownLambdaType]
             .collect(Dict)
         )
@@ -316,7 +316,10 @@ def test_table_multiple_primary_key_conflict_handling(tmp_path: Path) -> None:
         )
 
         data_dict = Dict[int, str](
-            Iter(result).map_star(lambda pk, data: (pk, data)).collect(Seq)  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType, reportUnknownMemberType]
+            iterator  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
+            .from_iter(result)
+            .map_star(lambda pk, data: (pk, data))  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
+            .collect(Seq)
         )
         assert data_dict.get_item(1).unwrap() == "A"  # replaced
         assert data_dict.get_item(2).unwrap() == "b"  # ignored (kept original)

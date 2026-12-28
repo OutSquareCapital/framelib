@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING, Self, override
 
 import duckdb
 import narwhals as nw
-from pyochain import Set
 from pyochain.mixins import Fluent
+from pyochain.prelude import Set  # pyright: ignore[reportMissingModuleSource]
 
 from .._core import BaseEntry, Layout
 from . import qry

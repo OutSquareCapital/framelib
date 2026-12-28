@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Self
 
 import narwhals as nw
 from duckdb import DuckDBPyConnection, DuckDBPyRelation
-from pyochain import Err, Ok, Result
+from pyochain.prelude import Err, Ok, Result  # pyright: ignore[reportMissingModuleSource]
 
 from .._core import Entry
 from . import qry

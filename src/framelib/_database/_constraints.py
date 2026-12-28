@@ -3,7 +3,7 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import TYPE_CHECKING, NamedTuple, Self
 
-from pyochain import Option, Set
+from pyochain.prelude import Option, Set  # pyright: ignore[reportMissingModuleSource]
 
 if TYPE_CHECKING:
     from collections.abc import Callable

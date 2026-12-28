@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import TYPE_CHECKING, Self, TypeIs
 
-from pyochain import Iter, Option, Seq, Set, Some, Vec, then_if_true
+from pyochain.prelude import Option, Seq, Set, Some, Vec, iterator, then_if_true  # pyright: ignore[reportMissingModuleSource]
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -48,7 +48,8 @@ class TreeBuilder:
             return issubclass(cls, parent) and cls is not parent
 
         return (
-            Iter(mro)
+            iterator
+            .from_iter(mro)
             .filter(lambda cls: _is_subclass(cls, Folder))
             .collect(Seq)
             .pipe(lambda folders: cls(folders, folders.last().source()))
@@ -64,14 +65,14 @@ class TreeBuilder:
             try:
                 return (
                     Some(folder.source.relative_to(self.root).parent)
-                    .pipe(Iter.successors, succ=_is_addable)
+                    .pipe(iterator.successors, succ=_is_addable)
                     .map(self.root.joinpath)
                 )
             except ValueError:
-                return Iter(())
+                return iterator.empty()
 
         return (
-            Iter
+            iterator
             .once(self.root)
             .chain(
                 self.folders
@@ -118,13 +119,13 @@ class Structure:
             line = f"{prefix}{Leaf.line(is_last=is_last)}{node.name}"
             match node in self.dir_paths:
                 case True:  # Directory: print and recurse into it
-                    return Iter.once(line).chain(
+                    return iterator.once(line).chain(
                         self.recurse(
                             node,
                             f"{prefix}{Tree.line(is_last=is_last)}",
                         )
                     )
                 case False:  # File: just print
-                    return Iter.once(line)
+                    return iterator.once(line)
 
         return childrens.iter().enumerate().map_star(_entries).flatten()

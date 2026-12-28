@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from pyochain import Iter
+from pyochain.prelude import iterator  # pyright: ignore[reportMissingModuleSource]
 
 import framelib as fl
 
@@ -162,7 +162,7 @@ def test_folder_all_files_have_correct_source(tmp_path: Path) -> None:
     file_entries = FullFolder.entries()
     folder_path = FullFolder.source()
 
-    Iter([
+    iterator.from_iter([
         ("csv_file", "csv"),
         ("json_file", "json"),
         ("parquet_file", "parquet"),
@@ -176,7 +176,8 @@ def test_folder_all_files_have_correct_source(tmp_path: Path) -> None:
 
     # All sources must be different
     assert (
-        Iter([
+        iterator
+        .from_iter([
             ("csv_file", "csv"),
             ("json_file", "json"),
             ("parquet_file", "parquet"),

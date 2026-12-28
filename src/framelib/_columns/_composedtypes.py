@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING, override
 
 import narwhals as nw
 import polars as pl
-from pyochain import Dict, Iter, Seq, Set
+from pyochain.prelude import Dict, Seq, Set, iterator  # pyright: ignore[reportMissingModuleSource]
 
 from ._base import Column, TimeUnit
 
 if TYPE_CHECKING:
-    import datetime
+    import datetime as dt
     import enum
     from collections.abc import Iterable, Mapping
 
@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 @dataclass(slots=True, eq=False)
 class Datetime(Column):
     time_unit: TimeUnit = "ns"
-    time_zone: str | datetime.timezone | None = None
+    time_zone: str | dt.timezone | None = None
 
     @property
     @override
@@ -83,7 +83,7 @@ class Array(Column):
         base: str = self.inner.sql_type
         if isinstance(self.shape, int):
             return f"{base}[{self.shape}]"
-        dims = Iter(self.shape).map(lambda d: f"[{d}]").join("")
+        dims = iterator.from_iter(self.shape).map(lambda d: f"[{d}]").join("")
         return f"{base}{dims}"
 
 

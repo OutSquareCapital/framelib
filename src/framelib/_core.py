@@ -3,7 +3,7 @@ from __future__ import annotations
 from abc import ABC
 from typing import TYPE_CHECKING, TypeIs, override
 
-from pyochain import Dict, Vec
+from pyochain.prelude import Dict, Vec  # pyright: ignore[reportMissingModuleSource]
 
 if TYPE_CHECKING:
     from pathlib import Path

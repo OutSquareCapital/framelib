@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, TypeIs, overload
 
 import narwhals as nw
 import polars as pl
-from pyochain import Dict, Iter, Seq, Set, Vec
+from pyochain.prelude import Dict, Seq, Set, Vec, iterator  # pyright: ignore[reportMissingModuleSource]
 
 from ._columns import Column
 from ._core import Layout
@@ -63,7 +63,8 @@ class Schema(Layout[Column]):
             return parts.iter().join(" ")
 
         table_constraints = (
-            Iter((composite_pk, composite_unique))
+            iterator
+            .from_iter((composite_pk, composite_unique))
             .filter(lambda constr: constr.is_some())
             .map(lambda constr: constr.unwrap().to_sql())
         )
@@ -215,7 +216,8 @@ def _entries_from_mro(cls: type) -> Dict[str, Column]:
         return isinstance(v, Column)
 
     return (
-        Iter(cls.mro())
+        iterator
+        .from_iter(cls.mro())
         .filter(_is_subclass_of_schema)
         .collect(Seq)
         .rev()

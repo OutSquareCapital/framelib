@@ -44,8 +44,8 @@ def __init_subclass__(cls) -> None:
         return isinstance(obj, BaseEntry)
 
     cls._entries = (
-        pc
-        .Iter(cls.__dict__.items())
+        iterator
+        .from_iter(cls.__dict__.items())
         .filter_star(lambda _, obj: _is_base_entry(obj))
         .collect(Dict)
         .inspect(
